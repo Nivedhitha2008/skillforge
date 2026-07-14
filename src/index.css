@@ -1,0 +1,203 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Add specialized brutal style helpers */
+.brutal-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(15,23,42,1);
+}
+
+.brutal-shadow-sm {
+  box-shadow: 2px 2px 0px 0px rgba(15,23,42,1);
+}
+
+.brutal-shadow-indigo {
+  box-shadow: 4px 4px 0px 0px rgba(79,70,229,1);
+}
+
+.brutal-shadow-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px rgba(15,23,42,1);
+}
+
+.brutal-shadow-hover {
+  transition: all 0.2s ease;
+}
+
+/* Custom Module Test Styles */
+.option-btn {
+  cursor: pointer;
+  padding: 14px 18px;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+  background: transparent;
+  color: white;
+  width: 100%;
+  text-align: left;
+}
+
+.option-btn:hover {
+  border-color: #3b82f6;
+  background: rgba(59,130,246,0.1);
+}
+
+.option-btn.selected {
+  border-color: #3b82f6;
+  background: rgba(59,130,246,0.2);
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+/* NEXT button disabled until option selected */
+#next-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.q-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 2px solid #334155;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.q-nav-btn.answered {
+  background: rgba(59,130,246,0.3);
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.q-nav-btn.visited {
+  border-color: #eab308;
+  color: #eab308;
+}
+
+.q-nav-btn.current {
+  border-color: #10b981;
+  color: #10b981;
+  transform: scale(1.1);
+}
+
+/* Print-Specific Styles to Isolate the Golden/Sapphire Certificate */
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0c1a30 !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-certificate, #printable-certificate * {
+    visibility: visible !important;
+  }
+  #printable-certificate {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 1.5in !important;
+    border: 16px double #f59e0b !important; /* Gold hex */
+    background-color: #0f172a !important; /* Dark Sapphire Navy hex */
+    background-image: radial-gradient(circle, rgba(245,158,11,0.05) 1px, transparent 1px) !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Dynamic Duration Loading spinner */
+.duration-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #10b981;
+  white-space: nowrap;
+}
+
+.duration-na {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.certificate {
+  width: 850px;
+  min-height: 600px;
+  background: #fffdf7;
+  border: 12px double #c9a84c;
+  padding: 50px;
+  font-family: 'Georgia', serif;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.certificate-title {
+  font-size: 2.2rem;
+  color: #1a1a2e;
+  text-align: center;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #c9a84c;
+  padding-bottom: 16px;
+}
+
+.student-name {
+  font-size: 2.5rem;
+  color: #1a472a;
+  text-align: center;
+  font-style: italic;
+  margin: 20px 0;
+}
+
+.course-name {
+  font-size: 1.4rem;
+  color: #1a1a2e;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.certificate-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 40px;
+}
+
+/* Watermark behind certificate */
+.certificate::before {
+  content: 'SKILLFORGE';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 6rem;
+  color: rgba(201, 168, 76, 0.08);
+  font-weight: 900;
+  letter-spacing: 10px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+

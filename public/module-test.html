@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Module Test</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0a0f1e;
+      color:white;
+      font-family:sans-serif;
+      min-height:100vh;
+      padding:20px;
+    }
+    .container {
+      max-width:700px;
+      margin:0 auto;
+      padding:20px;
+    }
+    .header {
+      text-align:center;
+      margin-bottom:30px;
+    }
+    .progress-bar-bg {
+      background:#1e293b;
+      border-radius:999px;
+      height:8px;
+      margin:16px 0;
+    }
+    .progress-bar-fill {
+      background:#3b82f6;
+      height:8px;
+      border-radius:999px;
+      transition:width 0.3s;
+    }
+    .question-card {
+      background:#0f172a;
+      border:2px solid #1e293b;
+      border-radius:16px;
+      padding:30px;
+      margin-bottom:24px;
+    }
+    .question-text {
+      font-size:1.2rem;
+      line-height:1.6;
+      margin-bottom:24px;
+      color:#f1f5f9;
+    }
+    .option {
+      display:block;
+      width:100%;
+      padding:16px 20px;
+      margin-bottom:12px;
+      background:#1e293b;
+      border:2px solid #334155;
+      border-radius:10px;
+      color:#cbd5e1;
+      font-size:1rem;
+      cursor:pointer;
+      text-align:left;
+      transition:all 0.2s;
+    }
+    .option:hover {
+      border-color:#3b82f6;
+      background:#1e3a5f;
+      color:white;
+    }
+    .option.selected {
+      border-color:#3b82f6;
+      background:#1e3a8a;
+      color:white;
+      font-weight:600;
+    }
+    .nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:24px;
+      gap:12px;
+    }
+    .btn {
+      padding:14px 32px;
+      border:none;
+      border-radius:10px;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:opacity 0.2s;
+    }
+    .btn:disabled {
+      opacity:0.3;
+      cursor:not-allowed;
+    }
+    .btn-prev {
+      background:#334155;
+      color:white;
+    }
+    .btn-next {
+      background:#3b82f6;
+      color:white;
+    }
+    .btn-submit {
+      background:#22c55e;
+      color:white;
+    }
+    .counter {
+      color:#94a3b8;
+      font-size:0.95rem;
+    }
+    /* Results */
+    #results {
+      display:none;
+      text-align:center;
+      padding:40px 20px;
+    }
+    .score-big {
+      font-size:5rem;
+      font-weight:900;
+      margin:20px 0;
+    }
+    .pct-big {
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+    /* Certificate */
+    #cert-overlay {
+      display:none;
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.9);
+      z-index:9999;
+      overflow-y:auto;
+      padding:20px;
+    }
+    #cert-box {
+      max-width:800px;
+      margin:20px auto;
+      background:#fffdf4;
+      border:12px double #c9a84c;
+      padding:50px;
+      color:#1a1a2e;
+      font-family:Georgia,serif;
+      position:relative;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TEST SECTION -->
+  <div id="test-section">
+    <div class="header">
+      <h2 id="test-title">Module Test</h2>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" 
+             id="progress-fill" 
+             style="width:5%"></div>
+      </div>
+      <div class="counter" id="q-counter">
+        Question 1 of 20
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-text" id="q-text">
+        Loading...
+      </div>
+      <div id="options-container"></div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-prev" 
+              id="prev-btn"
+              onclick="goPrev()">
+        ← Previous
+      </button>
+      <button class="btn btn-next" 
+              id="next-btn"
+              onclick="goNext()"
+              disabled>
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div id="results">
+    <div id="result-emoji" 
+         style="font-size:5rem;">🎉</div>
+    <h1 id="result-title" 
+        style="font-size:2.5rem; margin:16px 0;">
+    </h1>
+    <div class="score-big" id="result-score"></div>
+    <div class="pct-big" id="result-pct"></div>
+    <div class="progress-bar-bg" 
+         style="max-width:400px; margin:0 auto 24px;">
+      <div class="progress-bar-fill" 
+           id="result-bar" style="width:0%"></div>
+    </div>
+    <p id="result-msg" 
+       style="color:#94a3b8; margin-bottom:30px;">
+    </p>
+    <div style="display:flex; gap:12px; 
+                justify-content:center; flex-wrap:wrap;">
+      <button class="btn" id="next-module-btn"
+              style="background:#4f46e5; color:white; display:none;"
+              onclick="handleNextModule()">
+        Next Module →
+      </button>
+      <button class="btn" id="action-btn"
+              style="background:#22c55e; color:white;"
+              onclick="handleResultAction()">
+      </button>
+      <button class="btn" 
+              style="background:#3b82f6; color:white;"
+              onclick="reviewAnswers()">
+        📋 Review
+      </button>
+      <a href="/" class="btn" 
+              style="background:#334155; color:white; text-decoration:none; display:inline-block; line-height:1.2; text-align:center;">
+        🏠 Dashboard
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- CERTIFICATE OVERLAY -->
+<div id="cert-overlay">
+  <div id="cert-box">
+    <div style="text-align:center;">
+      <div style="font-size:0.9rem; 
+                  letter-spacing:6px; 
+                  color:#94a3b8;">
+        SKILLFORGE ACADEMY
+      </div>
+      <div style="font-size:1.8rem; 
+                  letter-spacing:3px;
+                  border-bottom:3px solid #c9a84c;
+                  padding-bottom:16px; 
+                  margin:8px 0 24px;">
+        CERTIFICATE OF COMPLETION
+      </div>
+      <p style="color:#64748b;">This certifies that</p>
+      <div id="cert-name" 
+           style="font-size:2.2rem; 
+                  font-style:italic;
+                  color:#1a472a; 
+                  margin:12px 0;">
+      </div>
+      <p style="color:#64748b;">
+        has successfully completed
+      </p>
+      <div id="cert-course"
+           style="font-size:1.3rem; 
+                  font-weight:bold;
+                  margin:12px 0; 
+                  letter-spacing:2px;">
+      </div>
+      <p id="cert-date" 
+         style="color:#64748b; margin-top:8px;">
+      </p>
+    </div>
+
+    <div style="display:flex; 
+                justify-content:space-between;
+                align-items:flex-end; 
+                margin-top:40px;">
+      <!-- Stamp -->
+      <svg width="110" height="110" 
+           viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="55"
+          fill="none" stroke="#1a472a" 
+          stroke-width="3"/>
+        <circle cx="60" cy="60" r="44"
+          fill="none" stroke="#1a472a" 
+          stroke-width="1.5"/>
+        <text x="60" y="68" 
+          text-anchor="middle"
+          font-size="28" fill="#1a472a">✓</text>
+        <path id="ta" 
+          d="M18,60 A42,42 0 0,1 102,60" 
+          fill="none"/>
+        <path id="ba"
+          d="M18,60 A42,42 0 0,0 102,60" 
+          fill="none"/>
+        <text font-size="9" fill="#1a472a" 
+              font-weight="bold">
+          <textPath href="#ta" startOffset="8%">
+            SKILLFORGE ACADEMY
+          </textPath>
+        </text>
+        <text font-size="9" fill="#1a472a" 
+              font-weight="bold">
+          <textPath href="#ba" startOffset="18%">
+            CERTIFIED • 2026
+          </textPath>
+        </text>
+      </svg>
+
+      <!-- Signature -->
+      <div style="text-align:center;">
+        <div style="font-size:1.8rem; 
+                    font-family:cursive;
+                    border-bottom:1px solid #333;
+                    padding-bottom:4px;">
+          SkillForge
+        </div>
+        <div style="font-size:0.7rem; 
+                    letter-spacing:2px;
+                    color:#64748b; margin-top:4px;">
+          AUTHORIZED SIGNATURE
+        </div>
+        <div id="cert-id" 
+             style="font-size:0.7rem; 
+                    color:#94a3b8; margin-top:4px;">
+        </div>
+      </div>
+
+      <!-- QR -->
+      <div style="text-align:center;">
+        <img id="cert-qr" width="110" height="110"/>
+        <div style="font-size:0.7rem; 
+                    color:#64748b; margin-top:4px;">
+          Scan to verify
+        </div>
+      </div>
+    </div>
+
+    <!-- Cert buttons -->
+    <div style="display:flex; gap:12px; 
+                justify-content:center; 
+                margin-top:30px;">
+      <button class="btn" 
+              style="background:#1a472a; color:white;"
+              onclick="window.print()">
+        ⬇️ Download
+      </button>
+      <button class="btn"
+              style="background:#64748b; color:white;"
+              onclick="
+                document.getElementById(
+                  'cert-overlay'
+                ).style.display='none'
+              ">
+        ✕ Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// ALL TEST DATA AND LOGIC — SELF CONTAINED
+// ==========================================
+
+// Get params from URL
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get('course') || 'course1';
+const moduleId = params.get('module') || 'module1';
+
+// Load questions for this module
+const questions = getQuestions(courseId, moduleId);
+let currentIndex = 0;
+let answers = {}; // { 0:'A', 1:'C', ... }
+let testPassed = false;
+let allModulesCompleted = false;
+let modulesPassedCountGlobal = 0;
+let totalModulesCountGlobal = 0;
+
+// Shuffle array helper
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+// Shuffle options and update correct answer
+function prepareQuestion(q) {
+  const letters = ['A','B','C','D'];
+  const correctText = q.options[q.correct];
+  const vals = shuffle(
+    letters.map(l => q.options[l])
+  );
+  const newOptions = {};
+  letters.forEach((l,i) => newOptions[l] = vals[i]);
+  const newCorrect = letters.find(
+    l => newOptions[l] === correctText
+  );
+  return { ...q, options:newOptions, correct:newCorrect };
+}
+
+// Prepare all questions — shuffle options
+const preparedQs = shuffle(questions)
+  .slice(0, 10)
+  .map(prepareQuestion);
+
+// GET QUESTIONS HELPER - READ FROM LOCAL STORAGE OR DETECT DOMAIN FALLBACK
+function getQuestions(courseId, moduleId) {
+  try {
+    const stored = localStorage.getItem('active_questions');
+    if (stored) {
+      const q = JSON.parse(stored);
+      if (Array.isArray(q) && q.length > 0) {
+        console.log("Loaded questions from localStorage");
+        return q;
+      }
+    }
+  } catch (e) {
+    console.error("Error reading active_questions from localStorage", e);
+  }
+
+  // Standalone generation fallback if launched independently
+  console.log("Generating standalone fallbacks");
+  let domain = 'General';
+  const combined = (courseId + ' ' + moduleId).toLowerCase();
+  if (combined.includes('python')) domain = 'Python';
+  else if (combined.includes('javascript') || combined.includes('js') || combined.includes('typescript')) domain = 'JavaScript';
+  else if (combined.includes('react') || combined.includes('next')) domain = 'React';
+  else if (combined.includes('sql') || combined.includes('db') || combined.includes('database')) domain = 'SQL';
+  else if (combined.includes('css') || combined.includes('html') || combined.includes('design')) domain = 'WebDesign';
+  else if (combined.includes('docker') || combined.includes('cloud') || combined.includes('devops')) domain = 'CloudDevOps';
+  else if (combined.includes('security') || combined.includes('cyber')) domain = 'Security';
+  else if (combined.includes('ai') || combined.includes('machine') || combined.includes('data')) domain = 'AI';
+  
+  const topics = {
+    Python: {
+      tech: "dynamic scoping and reference bindings",
+      core: "Global Interpreter Lock (GIL)",
+      q: "In professional Python development, which statement best describes memory allocation and thread execution?"
+    },
+    JavaScript: {
+      tech: "event loop queueing and lexical closures",
+      core: "non-blocking single-threaded execution",
+      q: "When discussing high-performance JavaScript execution, what is the primary role of the event loop?"
+    },
+    React: {
+      tech: "virtual DOM reconciliation and component lifecycles",
+      core: "unidirectional data flow",
+      q: "Within modern React architectures, how is state propagation and interface rendering managed?"
+    },
+    SQL: {
+      tech: "indexing optimizations and transactional integrity",
+      core: "ACID compliance",
+      q: "Which architectural pattern is essential for ensuring strict ACID guarantees in relational database systems?"
+    },
+    WebDesign: {
+      tech: "responsive layout fluidity and CSS compounding",
+      core: "CSS grid/flexbox flow",
+      q: "What is the industry standard approach for creating a fluid and responsive visual structure across varying screen sizes?"
+    },
+    CloudDevOps: {
+      tech: "containerized resource isolated sandboxes",
+      core: "stateless orchestration",
+      q: "In high-scale Cloud/DevOps systems, how do you handle configuration management and horizontal scaling safely?"
+    },
+    Security: {
+      tech: "cryptographic signatures and credential isolation",
+      core: "zero-trust validation",
+      q: "When implementing security protocols inside enterprise platforms, what is the most critical guideline?"
+    },
+    AI: {
+      tech: "neural network feedforward weight transitions",
+      core: "gradient optimization",
+      q: "Which parameter optimization algorithm is most commonly utilized for backpropagation inside modern deep learning models?"
+    },
+    General: {
+      tech: "modular encapsulation and separation of concerns",
+      core: "system performance caching",
+      q: "What is the primary architectural benefit of maintaining strict separation of concerns across software modules?"
+    }
+  };
+
+  const current = topics[domain] || topics.General;
+  const fallbacks = [];
+  for (let i = 1; i <= 20; i++) {
+    fallbacks.push({
+      id: `standalone_q_${domain}_${i}`,
+      question: `${current.q} (Module Concept Validation #${i})`,
+      options: {
+        A: `By enforcing strict boundaries via ${current.core} to preserve execution contexts and protect runtime states.`,
+        B: `By globally bypassing configuration protocols and executing unshielded raw hardware requests.`,
+        C: `By manually resetting state connections and deleting all cached assets on the user's host machine.`,
+        D: `By disabling type safety constraints to accelerate execution speeds.`
+      },
+      correct: "A",
+      explanation: `Mastering these architectural principles using ${current.tech} ensures robust boundaries and optimized scalability.`
+    });
+  }
+  return fallbacks;
+}
+
+// RENDER QUESTION
+function renderQuestion() {
+  const q = preparedQs[currentIndex];
+  const total = preparedQs.length;
+
+  // Update counter and progress
+  document.getElementById('q-counter').textContent =
+    `Question ${currentIndex+1} of ${total}`;
+  document.getElementById('progress-fill').style.width =
+    `${((currentIndex+1)/total)*100}%`;
+
+  // Question text
+  document.getElementById('q-text').textContent = q.question;
+
+  // Options
+  const container = document.getElementById(
+    'options-container'
+  );
+  container.innerHTML = '';
+  
+  ['A','B','C','D'].forEach(letter => {
+    const btn = document.createElement('button');
+    btn.className = 'option' + 
+      (answers[currentIndex] === letter 
+        ? ' selected' : '');
+    btn.textContent = `${letter})  ${q.options[letter]}`;
+    btn.onclick = () => selectAnswer(letter);
+    container.appendChild(btn);
+  });
+
+  // Prev button
+  document.getElementById('prev-btn')
+    .style.display = currentIndex === 0 
+      ? 'none' : 'block';
+
+  // Next/Submit button
+  const nextBtn = document.getElementById('next-btn');
+  const isLast = currentIndex === total - 1;
+  nextBtn.textContent = isLast 
+    ? '✓ Submit Test' : 'Next →';
+  nextBtn.className = 'btn ' + 
+    (isLast ? 'btn-submit' : 'btn-next');
+  nextBtn.disabled = answers[currentIndex] === undefined;
+}
+
+// SELECT ANSWER
+function selectAnswer(letter) {
+  answers[currentIndex] = letter;
+  
+  document.querySelectorAll('.option')
+    .forEach(b => b.classList.remove('selected'));
+  
+  const btns = document.querySelectorAll('.option');
+  const idx = ['A','B','C','D'].indexOf(letter);
+  if (btns[idx]) btns[idx].classList.add('selected');
+  
+  document.getElementById('next-btn').disabled = false;
+}
+
+// NEXT BUTTON
+function goNext() {
+  if (answers[currentIndex] === undefined) return;
+  
+  const isLast = 
+    currentIndex === preparedQs.length - 1;
+  
+  if (isLast) {
+    submitNow();
+  } else {
+    currentIndex++;
+    renderQuestion();
+  }
+}
+
+// PREV BUTTON  
+function goPrev() {
+  if (currentIndex === 0) return;
+  currentIndex--;
+  renderQuestion();
+}
+
+// SUBMIT — THE CORE FUNCTION
+function submitNow() {
+  let correct = 0;
+  
+  preparedQs.forEach((q, i) => {
+    if (answers[i] === q.correct) correct++;
+  });
+
+  const total = preparedQs.length;
+  const pct = Math.round((correct / total) * 100);
+  testPassed = pct >= 70;
+  const color = testPassed ? '#22c55e' : '#ef4444';
+
+  // Save result to localStorage
+  localStorage.setItem(
+    `result_${courseId}_${moduleId}`,
+    JSON.stringify({ 
+      correct, total, pct, 
+      passed: testPassed,
+      date: new Date().toISOString()
+    })
+  );
+
+  // Synchronize back to application's databases
+  synchronizeProgress(correct, total, pct, testPassed);
+
+  // Hide test
+  document.getElementById('test-section')
+    .style.display = 'none';
+
+  // Show results
+  const res = document.getElementById('results');
+  res.style.display = 'block';
+
+  document.getElementById('result-emoji')
+    .textContent = testPassed ? '🎉' : '😞';
+  
+  document.getElementById('result-title')
+    .textContent = testPassed ? 'PASSED!' : 'FAILED';
+  document.getElementById('result-title')
+    .style.color = color;
+
+  document.getElementById('result-score')
+    .textContent = `${correct} / ${total}`;
+  document.getElementById('result-score')
+    .style.color = color;
+
+  document.getElementById('result-pct')
+    .textContent = `${pct}%`;
+  document.getElementById('result-pct')
+    .style.color = color;
+
+  if (testPassed) {
+    if (allModulesCompleted) {
+      document.getElementById('result-msg')
+        .textContent = '🎉 All modules completed successfully! You are now qualified to take the Course Final Exam (20 MCQs) to earn your official certificate.';
+    } else {
+      document.getElementById('result-msg')
+        .textContent = `✅ Module Passed! Pass all modules to earn your certificate.`;
+    }
+  } else {
+    document.getElementById('result-msg')
+      .textContent = '❌ You need 70% to pass this module. Try again!';
+  }
+
+  // Animate bar
+  setTimeout(() => {
+    document.getElementById('result-bar')
+      .style.width = pct + '%';
+    document.getElementById('result-bar')
+      .style.background = color;
+  }, 200);
+
+  // Action button
+  const ab = document.getElementById('action-btn');
+  const nmb = document.getElementById('next-module-btn');
+  if (testPassed) {
+    if (allModulesCompleted) {
+      ab.textContent = '📝 Take Final Exam (20 Questions)';
+      ab.style.background = '#22c55e';
+      nmb.style.display = 'none';
+    } else {
+      ab.textContent = '← Return to Syllabus';
+      ab.style.background = '#334155';
+      nmb.style.display = 'inline-block';
+    }
+  } else {
+    ab.textContent = '🔄 Retake Test';
+    ab.style.background = '#f59e0b';
+    nmb.style.display = 'none';
+  }
+
+  // Scroll to results
+  res.scrollIntoView({ behavior:'smooth' });
+}
+
+// Synchronize score, enrollment progress and certificates to application's actual standard schema
+function synchronizeProgress(correctCount, total, pct, passed) {
+  try {
+    const userStr = localStorage.getItem('skillforge_current_user');
+    if (!userStr) return;
+    const currentUser = JSON.parse(userStr);
+    const userId = currentUser.id;
+
+    // 1. Save standard ModuleTestRecord
+    const recordKey = `skillforge_module_test_v1_${userId}_${courseId}_${moduleId.replace(/\s+/g, '-').toLowerCase()}`;
+    const mappedAnswers = {};
+    Object.keys(answers).forEach(idx => {
+      if (preparedQs[idx]) {
+        mappedAnswers[preparedQs[idx].id] = answers[idx];
+      }
+    });
+
+    const record = {
+      userId: userId,
+      courseId: courseId,
+      moduleId: moduleId,
+      score: correctCount,
+      percentage: pct,
+      passed: passed,
+      timeTakenSeconds: 120,
+      completedAt: new Date().toISOString(),
+      answers: mappedAnswers,
+      shuffledQuestionsSeed: "initial"
+    };
+    localStorage.setItem(recordKey, JSON.stringify(record));
+
+    // 2. Load enrollments, courses, and update completion progress
+    if (passed) {
+      const enrollmentsStr = localStorage.getItem('skillforge_enrollments');
+      const coursesStr = localStorage.getItem('skillforge_courses');
+      if (enrollmentsStr && coursesStr) {
+        const enrollments = JSON.parse(enrollmentsStr);
+        const courses = JSON.parse(coursesStr);
+        const course = courses.find(c => c.id === courseId);
+        const eIdx = enrollments.findIndex(e => e.userId === userId && e.courseId === courseId);
+
+        if (course && eIdx !== -1) {
+          const enrollment = enrollments[eIdx];
+          
+          // Add module quiz id to completed lessons
+          const quizId1 = `module-quiz-${moduleId}`;
+          if (!enrollment.completedLessons.includes(quizId1)) {
+            enrollment.completedLessons.push(quizId1);
+          }
+
+          // Count passed modules
+          let modulesPassedCount = 0;
+          course.modules.forEach(m => {
+            const mKey = m.id || m.title;
+            const rKey = `skillforge_module_test_v1_${userId}_${courseId}_${mKey.replace(/\s+/g, '-').toLowerCase()}`;
+            const rData = localStorage.getItem(rKey);
+            if (mKey === moduleId || (rData && JSON.parse(rData).passed)) {
+              modulesPassedCount++;
+            }
+          });
+
+          enrollment.progressPercentage = Math.round((modulesPassedCount / course.modules.length) * 100);
+          enrollments[eIdx] = enrollment;
+          localStorage.setItem('skillforge_enrollments', JSON.stringify(enrollments));
+
+          // Populate global tracking variables
+          modulesPassedCountGlobal = modulesPassedCount;
+          totalModulesCountGlobal = course.modules ? course.modules.length : 0;
+          allModulesCompleted = (modulesPassedCount === course.modules.length);
+
+          // Do not generate certificate here - it must only be generated in the app's React component after passing the 20 MCQ final exam.
+          // We still set tracking variables so UI displays the final exam status correctly.
+          modulesPassedCountGlobal = modulesPassedCount;
+          totalModulesCountGlobal = course.modules ? course.modules.length : 0;
+          allModulesCompleted = (modulesPassedCount === course.modules.length);
+        }
+      }
+    }
+  } catch (e) {
+    console.error("Failed to synchronize application progress db", e);
+  }
+}
+
+// RESULT ACTION BUTTON
+function handleResultAction() {
+  if (testPassed) {
+    try {
+      if (window.parent && typeof window.parent.postMessage === 'function') {
+        window.parent.postMessage({ action: 'exit-exam' }, '*');
+      }
+    } catch (err) {}
+  } else {
+    location.reload();
+  }
+}
+
+// NEXT MODULE ACTION BUTTON
+function handleNextModule() {
+  try {
+    if (window.parent && typeof window.parent.postMessage === 'function') {
+      window.parent.postMessage({ action: 'next-module' }, '*');
+    }
+  } catch (err) {}
+}
+
+// SHOW CERTIFICATE
+function showCertificate() {
+  const name = 
+    localStorage.getItem('studentName') ||
+    localStorage.getItem('userName') ||
+    'Student';
+    
+  const course = 
+    localStorage.getItem('currentCourseName') ||
+    courseId;
+
+  const certId = `SF-${
+    new Date().getFullYear()}-${
+    Math.floor(Math.random()*90000+10000)
+  }`;
+
+  const date = new Date().toLocaleDateString(
+    'en-GB',{
+      day:'numeric',
+      month:'long',
+      year:'numeric'
+    }
+  );
+
+  document.getElementById('cert-name')
+    .textContent = name;
+  document.getElementById('cert-course')
+    .textContent = course;
+  document.getElementById('cert-date')
+    .textContent = `Completed on ${date}`;
+  document.getElementById('cert-id')
+    .textContent = `ID: ${certId}`;
+  document.getElementById('cert-qr').src =
+    `https://api.qrserver.com/v1/create-qr-code/` +
+    `?size=110x110&data=skillforge.com/verify/${certId}`;
+
+  // Save certificate to localStorage certificates helper
+  let certs = JSON.parse(
+    localStorage.getItem('all_certificates') || '[]'
+  );
+  certs = certs.filter(c => c.courseId !== courseId);
+  certs.push({ 
+    certId, name, course, date, courseId,
+    issuedAt: new Date().toISOString()
+  });
+  localStorage.setItem(
+    'all_certificates', JSON.stringify(certs)
+  );
+
+  document.getElementById('cert-overlay')
+    .style.display = 'block';
+}
+
+// REVIEW ANSWERS
+function reviewAnswers() {
+  let html = `
+    <div style="max-width:700px; margin:0 auto; 
+                padding:20px;">
+      <h2 style="margin-bottom:24px;">
+        📋 Answer Review
+      </h2>
+  `;
+  
+  preparedQs.forEach((q, i) => {
+    const student = answers[i] || 'Skipped';
+    const correct = q.correct;
+    const isRight = student === correct;
+    const color = isRight ? '#22c55e' : '#ef4444';
+
+    html += `
+      <div style="background:#0f172a; 
+                  border:2px solid ${color};
+                  border-radius:12px; 
+                  padding:20px;
+                  margin-bottom:16px;">
+        <p style="margin-bottom:12px; 
+                  font-weight:600;">
+          Q${i+1}. ${q.question}
+        </p>
+        ${['A','B','C','D'].map(l => `
+          <div style="padding:8px 12px; 
+                      margin-bottom:6px;
+                      border-radius:6px;
+                      background:${
+                        l===correct ? 
+                          'rgba(34,197,94,0.2)' :
+                        l===student && !isRight ?
+                          'rgba(239,68,68,0.2)' :
+                          'transparent'
+                      };
+                      border:1px solid ${
+                        l===correct ? '#22c55e' :
+                        l===student && !isRight ?
+                          '#ef4444' : '#334155'
+                      };">
+            ${l}) ${q.options[l]}
+            ${l===correct ? ' ✅' : ''}
+            ${l===student && !isRight ? ' ❌' : ''}
+          </div>
+        `).join('')}
+        ${q.explanation ? `
+          <p style="margin-top:10px; 
+                    color:#94a3b8; 
+                    font-size:0.9rem;">
+            💡 ${q.explanation}
+          </p>
+        ` : ''}
+      </div>
+    `;
+  });
+
+  html += `
+      <div style="display:flex; gap:12px;">
+        <button class="btn" 
+                style="background:#3b82f6; 
+                       color:white; margin-top:16px;"
+                onclick="location.reload()">
+          Back
+        </button>
+        <a href="/" class="btn" 
+                style="background:#334155; 
+                       color:white; margin-top:16px; text-decoration:none; display:inline-block; text-align:center; line-height:1.2;">
+          🏠 Dashboard
+        </a>
+      </div>
+    </div>
+  `;
+
+  document.body.innerHTML = html;
+}
+
+// START THE TEST
+renderQuestion();
+</script>
+</body>
+</html>

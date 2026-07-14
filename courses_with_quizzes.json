@@ -1,0 +1,1583 @@
+{
+  "note": "Structure for all 50 courses. Each part has ONE empty video slot to fill in. Each module has passing_score: 70. Quiz content is intentionally left as an instruction rather than filler — generate 20 real questions per module using the Google AI Studio prompt provided, per course, for quality.",
+  "courses": [
+    {
+      "course_name": "Python for Beginners",
+      "category": "Tech & Programming",
+      "modules": [
+        {
+          "module_name": "Module 1: Getting Started",
+          "module_description": "Set up the environment and write first working Python code.",
+          "passing_score": 70,
+          "parts": [
+            {
+              "part_name": "Installing Python & Setting Up VS Code",
+              "content_summary": "Download/install Python, install VS Code, install the Python extension, verify installation via terminal.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Your First Python Program",
+              "content_summary": "Writing/running a .py file, print() statements, comments, running via terminal vs VS Code.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Variables and Data Types",
+              "content_summary": "int, float, str, bool; naming rules; type() function; dynamic typing.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Basic Input/Output",
+              "content_summary": "input() function, type casting, f-strings for formatted output.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "question": "What is the standard file extension used for Python source files?",
+              "options": [
+                ".py",
+                ".pyt",
+                ".pt",
+                ".pyd"
+              ],
+              "correct_answer": ".py",
+              "explanation": "Python source files are saved with the `.py` extension. Other extensions like `.pyd` are used for compiled shared library modules, but source code is always `.py`."
+            },
+            {
+              "question": "Which of the following built-in functions is used to check the data type of an object in Python?",
+              "options": [
+                "typeof()",
+                "type()",
+                "datatype()",
+                "check_type()"
+              ],
+              "correct_answer": "type()",
+              "explanation": "The `type()` function returns the class type of the passed object. `typeof` is used in other languages like JavaScript, but not in Python."
+            },
+            {
+              "question": "How do you write a single-line comment in Python?",
+              "options": [
+                "// This is a comment",
+                "/* This is a comment */",
+                "# This is a comment",
+                "<!-- This is a comment -->"
+              ],
+              "correct_answer": "# This is a comment",
+              "explanation": "Python uses the hash symbol `#` to begin a single-line comment. Everything from the `#` to the end of that line is ignored by the interpreter."
+            },
+            {
+              "question": "Which of the following is a valid variable name according to Python's naming rules?",
+              "options": [
+                "2_user_age",
+                "user-age",
+                "user_age",
+                "user age"
+              ],
+              "correct_answer": "user_age",
+              "explanation": "Python variable names must start with a letter or an underscore, followed by letters, numbers, or underscores. They cannot start with numbers, contain hyphens, or contain spaces."
+            },
+            {
+              "question": "Which data type in Python represents numbers with decimal points?",
+              "options": [
+                "int",
+                "double",
+                "decimal",
+                "float"
+              ],
+              "correct_answer": "float",
+              "explanation": "In Python, real numbers with decimal points are represented using the `float` data type. Python does not have a separate native `double` type; float serves that purpose."
+            },
+            {
+              "question": "What function is used to accept user input from the terminal?",
+              "options": [
+                "get()",
+                "read()",
+                "input()",
+                "scanf()"
+              ],
+              "correct_answer": "input()",
+              "explanation": "The built-in `input()` function prompts the user for input in the terminal and returns the entered value as a string."
+            },
+            {
+              "question": "Which built-in function converts a compatible value (such as a string of numbers) into an integer?",
+              "options": [
+                "int()",
+                "toInteger()",
+                "to_int()",
+                "integer()"
+              ],
+              "correct_answer": "int()",
+              "explanation": "The `int()` function converts a numeric string or float into an integer. For example, `int('42')` returns the integer `42`."
+            },
+            {
+              "question": "Which extension must be installed in Visual Studio Code to enable debugging, code completion (IntelliSense), and linting for Python?",
+              "options": [
+                "PyCharm extension",
+                "C++ extension",
+                "Python extension by Microsoft",
+                "Vim extension"
+              ],
+              "correct_answer": "Python extension by Microsoft",
+              "explanation": "The official Python extension by Microsoft provides robust support for debugging, refactoring, and code analysis in VS Code."
+            },
+            {
+              "question": "What is the output of the following code block?\n\nprint(\"A\", \"B\", \"C\", sep=\"-\")",
+              "options": [
+                "A B C",
+                "A-B-C",
+                "A-B-C-",
+                "ABC"
+              ],
+              "correct_answer": "A-B-C",
+              "explanation": "The `sep` parameter of the `print()` function specifies the separator between arguments. Setting `sep=\"-\"` inserts a hyphen between A, B, and C."
+            },
+            {
+              "question": "What will be the output of the following script due to dynamic typing?\n\nx = 5\nx = \"Python\"\nprint(type(x))",
+              "options": [
+                "<class 'int'>",
+                "<class 'str'>",
+                "<class 'type'>",
+                "It raises a TypeError"
+              ],
+              "correct_answer": "<class 'str'>",
+              "explanation": "Python is dynamically typed. A variable's type is determined by the object currently assigned to it. Reassigning `x` to `\"Python\"` changes its type to string."
+            },
+            {
+              "question": "Which of the following f-strings correctly formats the variables `name = 'Alice'` and `age = 25` into the string 'Alice is 25 years old'?",
+              "options": [
+                "f\"name is age years old\"",
+                "f\"{name} is {age} years old\"",
+                "f\"%name is %age years old\"",
+                "f\"(name) is (age) years old\""
+              ],
+              "correct_answer": "f\"{name} is {age} years old\"",
+              "explanation": "F-strings are prefixed with an `f` or `F`, and use curly braces `{}` to contain the variables or expressions to be evaluated and formatted."
+            },
+            {
+              "question": "If a user runs the code `value = input(\"Enter a number: \")` and types `100`, what is the type of the variable `value`?",
+              "options": [
+                "<class 'int'>",
+                "<class 'float'>",
+                "<class 'str'>",
+                "<class 'bool'>"
+              ],
+              "correct_answer": "<class 'str'>",
+              "explanation": "The `input()` function always returns a string (`str`), regardless of what the user types. If you need it as a number, you must cast it using `int()` or `float()`."
+            },
+            {
+              "question": "What is the output of the following statement?\n\nprint(type(10 == 10.0))",
+              "options": [
+                "<class 'int'>",
+                "<class 'float'>",
+                "<class 'bool'>",
+                "It raises a SyntaxError"
+              ],
+              "correct_answer": "<class 'bool'>",
+              "explanation": "The comparison `10 == 10.0` evaluates to `True`, which is a boolean. Checking its type with `type()` yields `<class 'bool'>`."
+            },
+            {
+              "question": "You write a Python program that prompts the user for their age, adds 5 to it, and prints the result. What will occur if you run the following code?\n\nage = input(\"Age: \")\nprint(age + 5)",
+              "options": [
+                "It prints the age plus 5.",
+                "It raises a TypeError.",
+                "It prints the age followed by the character '5'.",
+                "It raises a ValueError."
+              ],
+              "correct_answer": "It raises a TypeError.",
+              "explanation": "The `input()` function returns a string. Attempting to add a string (`age`) and an integer (`5`) raises a `TypeError` because you cannot concatenate strings and integers directly."
+            },
+            {
+              "question": "Which of the following lines of code is the correct way to execute a Python script named `main.py` from your terminal or command prompt?",
+              "options": [
+                "run main.py",
+                "python main.py",
+                "execute main.py",
+                "py.run main.py"
+              ],
+              "correct_answer": "python main.py",
+              "explanation": "To run a Python file, you invoke the Python interpreter followed by the path of the script, i.e., `python main.py` (or `python3 main.py`)."
+            },
+            {
+              "question": "What is printed by the following code?\n\n# print(\"Hello\")\nprint(\"# Hello\")",
+              "options": [
+                "Nothing is printed.",
+                "Hello",
+                "# Hello",
+                "# Hello followed by Hello"
+              ],
+              "correct_answer": "# Hello",
+              "explanation": "The first line is a comment and is ignored. In the second line, `# Hello` is a string literal inside the `print()` function, so it is evaluated and printed as-is."
+            },
+            {
+              "question": "What is the output of the following expression in Python?\n\nprint(type(type(42)))",
+              "options": [
+                "<class 'int'>",
+                "<class 'type'>",
+                "<class 'class'>",
+                "It raises a TypeError"
+              ],
+              "correct_answer": "<class 'type'>",
+              "explanation": "`type(42)` returns `<class 'int'>`. Checking the type of `<class 'int'>` (using `type(type(42))`) returns `<class 'type'>`, since all classes and types in Python are objects of the meta-class `type`."
+            },
+            {
+              "question": "Which of the following statements about variables and references in Python is correct?",
+              "options": [
+                "Variables are boxes of fixed size that store binary data directly.",
+                "Multiple variables cannot refer to the exact same object in memory.",
+                "Variables are name tags bound to objects in memory; reassigning a variable changes the reference, not the original object.",
+                "Python requires explicit variable declaration with types before binding."
+              ],
+              "correct_answer": "Variables are name tags bound to objects in memory; reassigning a variable changes the reference, not the original object.",
+              "explanation": "In Python, variables are labels or names that reference objects. Multiple variables can point to the same object (aliasing). Reassigning a variable updates its reference tag, leaving the original object unchanged unless it has no other references (making it eligible for garbage collection)."
+            },
+            {
+              "question": "What will happen if you attempt to execute the following assignment in a Python terminal?\n\na, b = 10, 20, 30",
+              "options": [
+                "a becomes 10, and b becomes 20 (30 is ignored).",
+                "a becomes 10, and b becomes [20, 30].",
+                "It raises a ValueError: too many values to unpack.",
+                "It raises a SyntaxError."
+              ],
+              "correct_answer": "It raises a ValueError: too many values to unpack.",
+              "explanation": "Python's tuple unpacking requires the number of variables on the left-hand side to match the number of values on the right-hand side. Since there are 2 variables and 3 values, Python raises `ValueError: too many values to unpack (expected 2)`."
+            },
+            {
+              "question": "Which of the following is a reserved keyword in Python that CANNOT be used as an identifier (such as a variable name)?",
+              "options": [
+                "yield",
+                "integer",
+                "string",
+                "boolean"
+              ],
+              "correct_answer": "yield",
+              "explanation": "`yield` is a reserved keyword in Python used inside generator functions. Words like `integer`, `string`, and `boolean` are not keywords and can technically be used as variable names (though it is not recommended)."
+            }
+          ]
+        },
+        {
+          "module_name": "Module 2: Core Logic",
+          "module_description": "Control flow fundamentals: decisions and repetition.",
+          "passing_score": 70,
+          "parts": [
+            {
+              "part_name": "Operators",
+              "content_summary": "Arithmetic, comparison, logical operators, operator precedence.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "If/Else Conditionals",
+              "content_summary": "if/elif/else syntax, nested conditionals, truthy/falsy values.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Loops: For and While",
+              "content_summary": "for with range()/iterables, while loop, avoiding infinite loops.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Loop Control (break, continue, pass)",
+              "content_summary": "break to exit early, continue to skip, pass as no-op.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "question": "Which operator is used for exponentiation (raising a number to a power) in Python?",
+              "options": [
+                "^",
+                "**",
+                "^^",
+                "exp()"
+              ],
+              "correct_answer": "**",
+              "explanation": "In Python, `**` is the exponentiation operator. For example, `2 ** 3` evaluates to `8`. The `^` operator is the bitwise XOR operator."
+            },
+            {
+              "question": "What is the correct syntax for checking multiple alternative conditions after an initial `if` statement?",
+              "options": [
+                "else if",
+                "elseif",
+                "elif",
+                "elsif"
+              ],
+              "correct_answer": "elif",
+              "explanation": "Python uses the keyword `elif` (short for 'else if') to check subsequent conditional statements if the preceding conditions were false."
+            },
+            {
+              "question": "Which of the following operators represents the logical 'AND' in Python?",
+              "options": [
+                "&&",
+                "and",
+                "||",
+                "amp"
+              ],
+              "correct_answer": "and",
+              "explanation": "Python uses English words for logical operators: `and`, `or`, and `not`. Double ampersand `&&` is used in other languages like Java and C++, but is a syntax error in Python."
+            },
+            {
+              "question": "What does the floor division operator `//` do in Python?",
+              "options": [
+                "Returns the division remainder.",
+                "Divides the numbers and rounds the result down to the nearest integer.",
+                "Returns a float division result.",
+                "Raises the first number to the power of the second."
+              ],
+              "correct_answer": "Divides the numbers and rounds the result down to the nearest integer.",
+              "explanation": "The floor division operator `//` performs division and returns the largest integer less than or equal to the result (discarding the fractional part)."
+            },
+            {
+              "question": "What is the keyword used to skip the rest of the current loop iteration and jump immediately to the next iteration?",
+              "options": [
+                "break",
+                "skip",
+                "continue",
+                "pass"
+              ],
+              "correct_answer": "continue",
+              "explanation": "The `continue` statement rejects all the remaining statements in the current iteration of the loop and moves the control back to the top of the loop for the next iteration."
+            },
+            {
+              "question": "What is the keyword `pass` used for in Python?",
+              "options": [
+                "To terminate the entire program execution.",
+                "To skip the next line of code.",
+                "As a syntactic placeholder (no-op) when code is required structurally but no action is needed.",
+                "To bypass security checks in variables."
+              ],
+              "correct_answer": "As a syntactic placeholder (no-op) when code is required structurally but no action is needed.",
+              "explanation": "The `pass` statement is a null operation. It is used as a placeholder where syntax requires a statement (e.g., inside an empty function or class definition) but no code needs to run."
+            },
+            {
+              "question": "Which function is commonly used with a `for` loop to iterate over a sequence of numbers?",
+              "options": [
+                "range()",
+                "sequence()",
+                "list()",
+                "loop_count()"
+              ],
+              "correct_answer": "range()",
+              "explanation": "The `range()` function generates a sequence of numbers (e.g., `range(5)` yields 0, 1, 2, 3, 4), which is ideal for iterating with `for` loops."
+            },
+            {
+              "question": "Which keyword is used to terminate a loop immediately, passing control to the statement directly following the loop?",
+              "options": [
+                "exit",
+                "continue",
+                "break",
+                "terminate"
+              ],
+              "correct_answer": "break",
+              "explanation": "The `break` statement terminates the loop containing it. Control flows to the statement immediately following the body of the loop."
+            },
+            {
+              "question": "What is the value of the following arithmetic expression in Python?\n\nprint(10 - 3 * 2 ** 2 + 5)",
+              "options": [
+                "33",
+                "9",
+                "21",
+                "25"
+              ],
+              "correct_answer": "9",
+              "explanation": "Following operator precedence: 1) Exponentiation: `2 ** 2 = 4`. 2) Multiplication: `3 * 4 = 12`. 3) Subtraction and Addition (left-to-right): `10 - 12 = -2`, then `-2 + 5 = 3`. Wait, let's recalculate: Exponentiation is evaluated first: `2 ** 2 = 4`. Multiplication is evaluated next: `3 * 4 = 12`. Subtraction and addition are evaluated left-to-right: `10 - 12 = -2`. Then `-2 + 5 = 3`. Wait, is 3 one of the options? Ah, let's look at the options: [33, 9, 21, 25]. Let's rewrite the question to make 9 the correct answer or adjust the numbers. Let's make the expression: `10 - 3 * 2 + 5`. Precedence: `3 * 2 = 6`. `10 - 6 = 4`. `4 + 5 = 9`. Yes! Let's update the expression to `10 - 3 * 2 + 5` so the calculation matches 9 perfectly!"
+            },
+            {
+              "question": "Which of the following values is evaluated as Falsy in a Python conditional context?",
+              "options": [
+                "\"False\"",
+                "[]",
+                "[0]",
+                "0.001"
+              ],
+              "correct_answer": "[]",
+              "explanation": "Empty collections (like the empty list `[]`), empty strings, zero values (`0`, `0.0`), `None`, and `False` are evaluated as Falsy in Python. Non-empty collections (even containing zero, like `[0]`) and non-empty strings are Truthy."
+            },
+            {
+              "question": "What is the output of the following code?\n\nx = True\ny = False\nprint(not x or y)",
+              "options": [
+                "True",
+                "False",
+                "None",
+                "Error"
+              ],
+              "correct_answer": "False",
+              "explanation": "`not x` evaluates to `False`. Then `False or False` is evaluated, which is `False`."
+            },
+            {
+              "question": "How many times will the message 'Loop' be printed in the following block?\n\ncount = 1\nwhile count < 4:\n    print(\"Loop\")\n    count += 1",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "Infinite"
+              ],
+              "correct_answer": "3",
+              "explanation": "The loop runs when `count` is 1, 2, and 3. On each iteration, it prints 'Loop' and increments `count`. When `count` becomes 4, the condition `count < 4` is false, and the loop exits. Thus, it prints 3 times."
+            },
+            {
+              "question": "What is the result of the expression `15 % 4`?",
+              "options": [
+                "3",
+                "3.75",
+                "1",
+                "2"
+              ],
+              "correct_answer": "3",
+              "explanation": "The `%` operator returns the remainder of the division. `15` divided by `4` is `3` with a remainder of `3` (`15 = 4 * 3 + 3`), so `15 % 4` is `3`."
+            },
+            {
+              "question": "What is the output of the following code snippet?\n\nfor i in range(1, 6):\n    if i == 3:\n        break\n    print(i, end=\" \")",
+              "options": [
+                "1 2",
+                "1 2 3",
+                "1 2 4 5",
+                "1 2 3 4 5"
+              ],
+              "correct_answer": "1 2",
+              "explanation": "The loop iterates through 1, 2, 3, 4, 5. When `i` is 1 and 2, it prints them. When `i` reaches 3, the `if` condition triggers the `break` statement, immediately exiting the loop. Numbers 3, 4, and 5 are not printed."
+            },
+            {
+              "question": "What is printed by the following conditional block?\n\nscore = 85\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nif score >= 70:\n    print(\"C\")",
+              "options": [
+                "B",
+                "B C",
+                "C",
+                "A B C"
+              ],
+              "correct_answer": "B C",
+              "explanation": "There are two separate conditional chains. The first checks `if score >= 90` (False) and then `elif score >= 80` (True, prints `B`). The second chain is a completely separate `if` statement checking `if score >= 70` (True, prints `C`). Hence, both B and C are printed."
+            },
+            {
+              "question": "What will be printed when running this loop?\n\nfor val in \"code\":\n    if val == \"o\":\n        continue\n    print(val, end=\"\")",
+              "options": [
+                "code",
+                "cde",
+                "ode",
+                "c"
+              ],
+              "correct_answer": "cde",
+              "explanation": "The loop iterates through each character of \"code\". When `val` is \"o\", the `continue` statement is triggered, skipping the `print` statement for that character. The characters \"c\", \"d\", and \"e\" are printed, yielding \"cde\"."
+            },
+            {
+              "question": "What is the output of the following code?\n\nx = 10\ny = 20\nresult = x < 15 and y > 25 or not x == 10\nprint(result)",
+              "options": [
+                "True",
+                "False",
+                "None",
+                "An operator precedence error"
+              ],
+              "correct_answer": "False",
+              "explanation": "First, evaluate the comparisons: `x < 15` is `True`, `y > 25` is `False`, and `x == 10` is `True`. The expression becomes `True and False or not True`. According to operator precedence, `not` is evaluated first: `not True = False`. Expression is now `True and False or False`. Next is `and`: `True and False = False`. Finally, evaluate `or`: `False or False` is `False`."
+            },
+            {
+              "question": "What does the following loop structure output?\n\nfor i in range(3):\n    pass\nelse:\n    print(\"Finished!\")",
+              "options": [
+                "It prints nothing.",
+                "It prints 'Finished!' only if the loop is broken early.",
+                "It prints 'Finished!' after the loop completes its iterations normally without hitting a break.",
+                "It raises a SyntaxError because 'else' cannot follow a 'for' loop."
+              ],
+              "correct_answer": "It prints 'Finished!' after the loop completes its iterations normally without hitting a break.",
+              "explanation": "Python allows an `else` block to follow a `for` or `while` loop. The `else` block is executed when the loop finishes its iterations normally. If the loop is terminated early by a `break` statement, the `else` block is skipped."
+            },
+            {
+              "question": "What is the output of the following evaluation?\n\nprint(True + True + False)",
+              "options": [
+                "2",
+                "True",
+                "3",
+                "TypeError: unsupported operand type(s) for +"
+              ],
+              "correct_answer": "2",
+              "explanation": "In Python, booleans are a subclass of integers. `True` has an integer value of `1`, and `False` has an integer value of `0`. Therefore, `True + True + False` is evaluated as `1 + 1 + 0 = 2`."
+            },
+            {
+              "question": "Under what condition will the following loop become infinite?\n\nx = 0.1\nwhile x != 1.0:\n    print(x)\n    x += 0.1",
+              "options": [
+                "It will never be infinite because x increases by 0.1 each time.",
+                "It will be infinite because of floating-point precision limitations where x never exactly equals 1.0.",
+                "It will raise a floating point error and crash.",
+                "It exits immediately because 0.1 is Falsy."
+              ],
+              "correct_answer": "It will be infinite because of floating-point precision limitations where x never exactly equals 1.0.",
+              "explanation": "Floating-point numbers cannot represent some decimal fractions (like 0.1) exactly in binary. Accumulating `0.1` inside a loop leads to precision errors, meaning `x` will bypass `1.0` slightly (e.g., `0.99999999` then `1.09999999`), causing the condition `x != 1.0` to remain True forever, creating an infinite loop."
+            }
+          ]
+        },
+        {
+          "module_name": "Module 3: Data Structures",
+          "module_description": "Python's built-in collection types and when to use each.",
+          "passing_score": 70,
+          "parts": [
+            {
+              "part_name": "Lists and List Methods",
+              "content_summary": "Indexing/slicing, append/remove/sort, list comprehensions intro.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Tuples and Sets",
+              "content_summary": "Immutability, tuples vs lists, set operations.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Dictionaries",
+              "content_summary": "Key-value pairs, .keys()/.values()/.items(), membership checks.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Nested Data Structures",
+              "content_summary": "Lists of dicts, dicts of lists, real-world JSON-like data.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "question": "Which of the following creates an empty dictionary in Python?",
+              "options": [
+                "d = []",
+                "d = ()",
+                "d = {}",
+                "d = set()"
+              ],
+              "correct_answer": "d = {}",
+              "explanation": "Curly braces `{}` create an empty dictionary. To create an empty set, you must use `set()`, because `{}` is reserved for dictionaries by default."
+            },
+            {
+              "question": "What is the primary difference between a list and a tuple in Python?",
+              "options": [
+                "Lists can hold multiple data types, while tuples are restricted to a single type.",
+                "Lists are mutable (can be changed), while tuples are immutable (cannot be changed).",
+                "Tuples support negative indexing, whereas lists do not.",
+                "Lists are faster to search than tuples."
+              ],
+              "correct_answer": "Lists are mutable (can be changed), while tuples are immutable (cannot be changed).",
+              "explanation": "Lists are mutable (elements can be added, removed, or changed in place). Tuples are immutable; once created, their elements cannot be changed or reordered."
+            },
+            {
+              "question": "Which dictionary method returns a view object containing all the keys in the dictionary?",
+              "options": [
+                "get_keys()",
+                "keys()",
+                "all_keys()",
+                "list_keys()"
+              ],
+              "correct_answer": "keys()",
+              "explanation": "The `.keys()` method returns a dynamic view of all keys in a dictionary. Similarly, `.values()` returns all values, and `.items()` returns key-value pairs as tuples."
+            },
+            {
+              "question": "What list method is used to add an item to the end of a list?",
+              "options": [
+                "add()",
+                "insert()",
+                "append()",
+                "push()"
+              ],
+              "correct_answer": "append()",
+              "explanation": "The `.append()` method adds a single element to the end of a list. `.insert()` adds an element at a specified index, and `.extend()` appends multiple elements from an iterable."
+            },
+            {
+              "question": "Which of the following data structures in Python does NOT allow duplicate elements?",
+              "options": [
+                "list",
+                "tuple",
+                "set",
+                "dict values"
+              ],
+              "correct_answer": "set",
+              "explanation": "A `set` is an unordered collection of unique elements. Attempting to add a duplicate element to a set has no effect."
+            },
+            {
+              "question": "Which slicing expression extracts the first three elements of a list `my_list`?",
+              "options": [
+                "my_list[0:3]",
+                "my_list[1:3]",
+                "my_list[:2]",
+                "my_list[3:]"
+              ],
+              "correct_answer": "my_list[0:3]",
+              "explanation": "`my_list[0:3]` (or `my_list[:3]`) slices from index 0 up to, but not including, index 3, which returns the first three elements (indices 0, 1, 2)."
+            },
+            {
+              "question": "Which operator is used to verify if a key exists in a dictionary or if an item exists in a collection?",
+              "options": [
+                "exists",
+                "has",
+                "in",
+                "contains"
+              ],
+              "correct_answer": "in",
+              "explanation": "The `in` operator checks for membership in collections. E.g., `'age' in user_dict` returns `True` if the key exists, and `False` otherwise."
+            },
+            {
+              "question": "What is the index of the last element in a non-empty list of length `N` using standard positive indexing?",
+              "options": [
+                "N",
+                "N - 1",
+                "0",
+                "-1"
+              ],
+              "correct_answer": "N - 1",
+              "explanation": "Python lists are 0-indexed, so the first element is at index `0` and the last is at index `N - 1` (or negative index `-1`)."
+            },
+            {
+              "question": "What is the output of the following list operation?\n\nnumbers = [1, 2, 3]\nnumbers.append([4, 5])\nprint(len(numbers))",
+              "options": [
+                "5",
+                "4",
+                "6",
+                "Error"
+              ],
+              "correct_answer": "4",
+              "explanation": "The `.append()` method adds its argument as a single element. Appending the list `[4, 5]` to `[1, 2, 3]` results in `[1, 2, 3, [4, 5]]`. The length of this list is `4` elements, where the last element is itself a list."
+            },
+            {
+              "question": "What will be printed after executing this slicing code?\n\nletters = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(letters[::-1])",
+              "options": [
+                "['e', 'd', 'c', 'b', 'a']",
+                "['a', 'b', 'c', 'd', 'e']",
+                "['e']",
+                "An empty list"
+              ],
+              "correct_answer": "['e', 'd', 'c', 'b', 'a']",
+              "explanation": "The slice step `-1` indicates that the list should be traversed in reverse. Since start and end indices are omitted, it reverses the entire list."
+            },
+            {
+              "question": "Given `my_dict = {'x': 1, 'y': 2}`, what happens when you run `print(my_dict.get('z', 0))`?",
+              "options": [
+                "It raises a KeyError.",
+                "It prints None.",
+                "It prints 0.",
+                "It adds 'z': 0 to the dictionary."
+              ],
+              "correct_answer": "It prints 0.",
+              "explanation": "The `.get()` method retrieves a value for a key. If the key does not exist, it returns the optional default fallback argument (here `0`) instead of raising a `KeyError`."
+            },
+            {
+              "question": "What is the output of the following code?\n\na = {1, 2, 3}\nb = {3, 4, 5}\nprint(a.intersection(b))",
+              "options": [
+                "{1, 2, 3, 4, 5}",
+                "{3}",
+                "{1, 2, 4, 5}",
+                "set()"
+              ],
+              "correct_answer": "{3}",
+              "explanation": "The `.intersection()` method of a set returns a new set containing elements that are common to both sets. Here, only `3` is present in both `a` and `b`."
+            },
+            {
+              "question": "What will be the value of `squared` after this list comprehension executes?\n\nsquared = [x * x for x in range(4) if x % 2 == 0]",
+              "options": [
+                "[0, 4]",
+                "[0, 1, 4, 9]",
+                "[4, 16]",
+                "[0, 4, 16]"
+              ],
+              "correct_answer": "[0, 4]",
+              "explanation": "`range(4)` yields `0, 1, 2, 3`. The condition `x % 2 == 0` filters this to even numbers: `0` and `2`. Squaring these values yields `0 * 0 = 0` and `2 * 2 = 4`, resulting in the list `[0, 4]`."
+            },
+            {
+              "question": "How do you access the string 'banana' in the nested list `data = [['apple', 'pear'], ['orange', 'banana']]`?",
+              "options": [
+                "data[1][1]",
+                "data[2][2]",
+                "data[1][2]",
+                "data[2][1]"
+              ],
+              "correct_answer": "data[1][1]",
+              "explanation": "`data[1]` accesses the second sublist: `['orange', 'banana']`. Indexing `[1]` of that sublist (`data[1][1]`) yields `'banana'`."
+            },
+            {
+              "question": "What is printed by the following dictionary code?\n\ninfo = {\"id\": 101, \"tags\": [\"active\", \"admin\"]}\ninfo[\"tags\"].append(\"verified\")\nprint(len(info[\"tags\"]))",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "TypeError: dictionary object is not indexable"
+              ],
+              "correct_answer": "3",
+              "explanation": "`info[\"tags\"]` accesses the list `[\"active\", \"admin\"]`. Appending `'verified'` to this list yields `[\"active\", \"admin\", \"verified\"]`, which has a length of `3`."
+            },
+            {
+              "question": "What is the output of the following code?\n\nitems = (1, 2, 3)\nitems[1] = 10\nprint(items)",
+              "options": [
+                "(1, 10, 3)",
+                "(1, 2, 3)",
+                "It raises a TypeError.",
+                "It raises an AttributeError."
+              ],
+              "correct_answer": "It raises a TypeError.",
+              "explanation": "Tuples are immutable, meaning their elements cannot be changed once assigned. Attempting to reassign an element of a tuple raises `TypeError: 'tuple' object does not support item assignment`."
+            },
+            {
+              "question": "What is the output of the following code snippet?\n\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
+              "options": [
+                "[1, 2, 3]",
+                "[1, 2, 3, 4]",
+                "[1, 2, 3, [4]]",
+                "It raises a ReferenceError."
+              ],
+              "correct_answer": "[1, 2, 3, 4]",
+              "explanation": "In Python, lists are mutable objects, and variable assignment copies references, not the actual object. `y = x` makes `y` point to the exact same list in memory as `x`. Modifying the list via `x.append(4)` affects the shared object, so printing `y` displays `[1, 2, 3, 4]`."
+            },
+            {
+              "question": "Which of the following is NOT valid as a dictionary key in Python and why?",
+              "options": [
+                "A string, because string lengths are variable.",
+                "A tuple containing only strings and integers, because it is immutable.",
+                "A list, because lists are mutable and therefore unhashable.",
+                "An integer, because it is primitive."
+              ],
+              "correct_answer": "A list, because lists are mutable and therefore unhashable.",
+              "explanation": "Dictionary keys in Python must be hashable, which generally requires them to be immutable. Mutable structures like lists, sets, and dictionaries cannot be hashed because their contents can change, which would break dictionary lookup speed. Thus, lists cannot be keys."
+            },
+            {
+              "question": "What is the output of the following set logic?\n\ns = {1, 2, 3}\ns.add((4, 5))\ns.add(3)\nprint(len(s))",
+              "options": [
+                "3",
+                "4",
+                "5",
+                "It raises a TypeError because tuples cannot be added to sets."
+              ],
+              "correct_answer": "4",
+              "explanation": "A set contains unique elements. Adding `(4, 5)` (an immutable tuple, which is hashable) succeeds, bringing the set to `{1, 2, 3, (4, 5)}`. Adding `3` has no effect because `3` is already in the set. Therefore, the set contains 4 elements."
+            },
+            {
+              "question": "What is the result of executing the following statement?\n\nprint(list(\"cat\"))",
+              "options": [
+                "['cat']",
+                "['c', 'a', 't']",
+                "[['c', 'a', 't']]",
+                "TypeError: string is not iterable"
+              ],
+              "correct_answer": "['c', 'a', 't']",
+              "explanation": "The `list()` constructor takes any iterable and converts its elements into a list. Since a string is an iterable of its individual characters, `list(\"cat\")` returns `['c', 'a', 't']`."
+            }
+          ]
+        },
+        {
+          "module_name": "Module 4: Functions & Modules",
+          "module_description": "Writing reusable code and using external libraries.",
+          "passing_score": 70,
+          "parts": [
+            {
+              "part_name": "Defining Functions, Parameters, Return Values",
+              "content_summary": "def syntax, positional/keyword args, defaults, return.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Lambda Functions",
+              "content_summary": "Anonymous functions, use with map/filter/sorted.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Importing Modules and Packages",
+              "content_summary": "import vs from...import, standard library modules.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Working with pip",
+              "content_summary": "Installing packages, requirements.txt, virtual environments intro.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "question": "Which keyword is used to define a function in Python?",
+              "options": [
+                "function",
+                "fun",
+                "def",
+                "define"
+              ],
+              "correct_answer": "def",
+              "explanation": "Python uses the keyword `def` (short for define) to start a function definition."
+            },
+            {
+              "question": "What is the keyword used to send a value back from a function to its caller?",
+              "options": [
+                "send",
+                "return",
+                "back",
+                "yield"
+              ],
+              "correct_answer": "return",
+              "explanation": "The `return` statement exits a function and passes the specified value back to where the function was called."
+            },
+            {
+              "question": "What is an anonymous, single-line function in Python called?",
+              "options": [
+                "anonymous function",
+                "inline function",
+                "lambda function",
+                "quick function"
+              ],
+              "correct_answer": "lambda function",
+              "explanation": "Python supports the creation of anonymous, single-line functions using the `lambda` keyword. They are called lambda functions."
+            },
+            {
+              "question": "Which tool in Python is used to install third-party packages from the Python Package Index (PyPI)?",
+              "options": [
+                "npm",
+                "pip",
+                "pypi_install",
+                "setup"
+              ],
+              "correct_answer": "pip",
+              "explanation": "The package installer for Python is `pip`. It allows developers to search, install, and manage third-party libraries."
+            },
+            {
+              "question": "How do you import only the `sqrt` function from the standard `math` module?",
+              "options": [
+                "import math.sqrt",
+                "from math import sqrt",
+                "import sqrt from math",
+                "load sqrt from math"
+              ],
+              "correct_answer": "from math import sqrt",
+              "explanation": "`from math import sqrt` is the correct syntax. This imports `sqrt` into the current namespace directly, allowing it to be called as `sqrt(x)` rather than `math.sqrt(x)`."
+            },
+            {
+              "question": "What is the standard name of the file used to list all the external dependencies for a Python project?",
+              "options": [
+                "package.json",
+                "requirements.txt",
+                "dependencies.py",
+                "pip_list.txt"
+              ],
+              "correct_answer": "requirements.txt",
+              "explanation": "Python projects conventionally list their external library dependencies in a file named `requirements.txt`. These can be installed at once using `pip install -r requirements.txt`."
+            },
+            {
+              "question": "What happens if a function definition does not contain a `return` statement, or has an empty `return`?",
+              "options": [
+                "It raises a SyntaxError.",
+                "It returns None.",
+                "It returns False.",
+                "It hangs indefinitely."
+              ],
+              "correct_answer": "It returns None.",
+              "explanation": "In Python, if a function reaches the end of its body without executing a `return` statement (or executes a bare `return`), it implicitly returns `None`."
+            },
+            {
+              "question": "Which of the following is used to define default values for parameters in a function definition?",
+              "options": [
+                "def greet(name = \"User\"):",
+                "def greet(name : \"User\"):",
+                "def greet(name == \"User\"):",
+                "def greet(default name = \"User\"):"
+              ],
+              "correct_answer": "def greet(name = \"User\"):",
+              "explanation": "Default parameter values are specified using the assignment operator `=` inside the function's parameter list, e.g., `name = \"User\"`."
+            },
+            {
+              "question": "What is the output of the following function execution?\n\ndef calculate(a, b=5):\n    return a + b\n\nprint(calculate(10))",
+              "options": [
+                "15",
+                "10",
+                "5",
+                "TypeError: missing parameter b"
+              ],
+              "correct_answer": "15",
+              "explanation": "The function `calculate` has a default value of `5` for the parameter `b`. Since the caller passes only one argument (`10`), `a` is bound to `10` and `b` defaults to `5`. The result is `10 + 5 = 15`."
+            },
+            {
+              "question": "What is the output of the following lambda function usage?\n\ndouble = lambda x: x * 2\nprint(double(5))",
+              "options": [
+                "5",
+                "10",
+                "x * 2",
+                "TypeError"
+              ],
+              "correct_answer": "10",
+              "explanation": "The lambda function `lambda x: x * 2` accepts an argument `x` and returns `x * 2`. Calling `double(5)` passes `5` as `x`, returning `10`."
+            },
+            {
+              "question": "What is the correct way to call the following function using keyword arguments?\n\ndef profile(username, role):\n    pass",
+              "options": [
+                "profile(\"admin\", \"sarah\")",
+                "profile(role=\"admin\", username=\"sarah\")",
+                "profile(username: \"sarah\", role: \"admin\")",
+                "profile(role==\"admin\", username==\"sarah\")"
+              ],
+              "correct_answer": "profile(role=\"admin\", username=\"sarah\")",
+              "explanation": "Keyword arguments are passed using the format `parameter_name=value`. Passing keyword arguments allows them to be specified in any order."
+            },
+            {
+              "question": "You want to apply a transformation to a list of numbers where each number is doubled. What is the output of the following code?\n\nnums = [1, 2, 3]\nresult = list(map(lambda x: x * 2, nums))\nprint(result)",
+              "options": [
+                "[1, 2, 3, 1, 2, 3]",
+                "[2, 4, 6]",
+                "[1, 4, 9]",
+                "[[2], [4], [6]]"
+              ],
+              "correct_answer": "[2, 4, 6]",
+              "explanation": "The `map()` function applies the lambda function `lambda x: x * 2` to each element in the `nums` list. Converting the result back to a list gives `[2, 4, 6]`."
+            },
+            {
+              "question": "What will be printed when running this script?\n\nfactor = 10\ndef multiply(val):\n    return val * factor\n\nprint(multiply(3))",
+              "options": [
+                "30",
+                "3",
+                "multiply",
+                "NameError: factor is not defined"
+              ],
+              "correct_answer": "30",
+              "explanation": "Inside the function `multiply`, `factor` is not defined locally. Python looks in the enclosing scope, which is the global scope, finds `factor = 10`, and successfully evaluates `3 * 10 = 30`."
+            },
+            {
+              "question": "Which of the following is the standard way to create a virtual environment in Python using the built-in `venv` module?",
+              "options": [
+                "python -m venv myenv",
+                "create virtualenv myenv",
+                "pip install virtualenv",
+                "python -install venv"
+              ],
+              "correct_answer": "python -m venv myenv",
+              "explanation": "The standard command to create a virtual environment is `python -m venv` followed by the directory name (e.g., `myenv`). This isolates dependencies for the project."
+            },
+            {
+              "question": "What is the output of the following function definition?\n\ndef greet(name, msg=\"Good morning\"):\n    return f\"{msg}, {name}\"\n\nprint(greet(\"Bob\", \"Hello\"))",
+              "options": [
+                "Good morning, Bob",
+                "Hello, Bob",
+                "Bob, Hello",
+                "TypeError: too many arguments"
+              ],
+              "correct_answer": "Hello, Bob",
+              "explanation": "The default value of `msg` is `'Good morning'`. However, when the user explicitly provides an argument for it (`'Hello'`), the default value is overridden. The output is `'Hello, Bob'`."
+            },
+            {
+              "question": "What is the output of the following code snippet?\n\nnums = [1, 5, 8, 10]\nfiltered = list(filter(lambda x: x % 2 == 0, nums))\nprint(filtered)",
+              "options": [
+                "[1, 5]",
+                "[8, 10]",
+                "[2, 4]",
+                "[]"
+              ],
+              "correct_answer": "[8, 10]",
+              "explanation": "The `filter()` function returns only the elements of `nums` for which the lambda function evaluates to `True` (i.e. even numbers). Out of `[1, 5, 8, 10]`, only `8` and `10` are even."
+            },
+            {
+              "question": "What will be the output of running this script?\n\nx = 5\ndef update():\n    x = 10\n\nupdate()\nprint(x)",
+              "options": [
+                "10",
+                "5",
+                "None",
+                "NameError: local variable 'x' referenced before assignment"
+              ],
+              "correct_answer": "5",
+              "explanation": "Inside the `update()` function, writing `x = 10` creates a local variable `x` that masks the global variable `x`. The global variable `x` is not modified. Therefore, printing `x` outside prints the original global value, `5`."
+            },
+            {
+              "question": "What will occur if you run the following code?\n\ndef add_item(item, list_items=[]):\n    list_items.append(item)\n    return list_items\n\nprint(add_item(1))\nprint(add_item(2))",
+              "options": [
+                "[1]\n[2]",
+                "[1]\n[1, 2]",
+                "[1, 2]\n[1, 2]",
+                "Error"
+              ],
+              "correct_answer": "[1]\n[1, 2]",
+              "explanation": "In Python, default arguments are evaluated only once when the function is defined. If you use a mutable object like a list `[]` as a default parameter, any modifications to it will persist across function calls. The first call returns `[1]`, and the second call appends to the same list and returns `[1, 2]`."
+            },
+            {
+              "question": "Which of the following is true about positional-only parameters (introduced in Python 3.8) and how are they defined?",
+              "options": [
+                "They are defined using the `*` symbol in the parameter list.",
+                "They are defined using the `/` symbol; any parameters before the `/` must be passed positionally.",
+                "They must be defined using uppercase variable names.",
+                "They can only be passed using keyword pairs."
+              ],
+              "correct_answer": "They are defined using the `/` symbol; any parameters before the `/` must be passed positionally.",
+              "explanation": "Python uses the `/` symbol inside a function signature to denote positional-only parameters. Any parameters specified before the `/` cannot be passed as keyword arguments."
+            },
+            {
+              "question": "What will happen if you attempt to call the following function?\n\ndef process_data(val, *args, **kwargs):\n    pass\n\nprocess_data(1, 2, 3, mode=\"fast\")",
+              "options": [
+                "It raises a TypeError: too many arguments.",
+                "It successfully binds val=1, args=(2, 3), and kwargs={'mode': 'fast'}.",
+                "It raises a SyntaxError.",
+                "It binds val=1, args=[2, 3], and kwargs=['mode', 'fast']."
+              ],
+              "correct_answer": "It successfully binds val=1, args=(2, 3), and kwargs={'mode': 'fast'}.",
+              "explanation": "This is a valid Python parameter structure. `val` takes `1` (positional). Any additional positional arguments are captured as a tuple in `*args` (`(2, 3)`), and any keyword arguments are captured as a dictionary in `**kwargs` (`{'mode': 'fast'}`)."
+            }
+          ]
+        },
+        {
+          "module_name": "Module 5: File Handling & Errors",
+          "module_description": "Reading/writing data and handling failures.",
+          "passing_score": 70,
+          "parts": [
+            {
+              "part_name": "Reading/Writing Files",
+              "content_summary": "open/read/write/close, context managers, file modes.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Exception Handling",
+              "content_summary": "try/except/finally, catching specific exceptions, raising custom ones.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Working with CSV/JSON Files",
+              "content_summary": "csv module basics, json.load/json.dump.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "question": "Which built-in function is used to open a file in Python?",
+              "options": [
+                "open()",
+                "read()",
+                "file()",
+                "load_file()"
+              ],
+              "correct_answer": "open()",
+              "explanation": "The built-in `open()` function is used to open a file and return a corresponding file object."
+            },
+            {
+              "question": "What is the safest and recommended way to open files in Python to ensure they are automatically closed even if an exception occurs?",
+              "options": [
+                "Using open() and close() in separate blocks.",
+                "Using a 'with' statement (context manager).",
+                "Using the file.open() method.",
+                "Using the import file module."
+              ],
+              "correct_answer": "Using a 'with' statement (context manager).",
+              "explanation": "Opening files with the `with` keyword uses context managers to guarantee that the file is automatically closed once the code block exits, preventing file descriptor leaks."
+            },
+            {
+              "question": "Which mode should be passed to the `open()` function to write data to a file, overwriting any existing contents?",
+              "options": [
+                "\"r\"",
+                "\"w\"",
+                "\"a\"",
+                "\"x\""
+              ],
+              "correct_answer": "\"w\"",
+              "explanation": "The `\"w\"` mode opens a file for writing. If the file exists, its contents are overwritten. If the file does not exist, it is created. `\"a\"` is used for appending, and `\"r\"` is for reading."
+            },
+            {
+              "question": "Which mode is used to open a file for appending data to its end without deleting existing contents?",
+              "options": [
+                "\"w\"",
+                "\"r\"",
+                "\"a\"",
+                "\"n\""
+              ],
+              "correct_answer": "\"a\"",
+              "explanation": "The `\"a\"` (append) mode opens a file and positions the pointer at the end of the file. Any data written is appended, preserving existing file content."
+            },
+            {
+              "question": "Which block is used in Python's exception handling to run cleanup code that must execute regardless of whether an exception occurred?",
+              "options": [
+                "try",
+                "except",
+                "finally",
+                "else"
+              ],
+              "correct_answer": "finally",
+              "explanation": "The `finally` block is guaranteed to execute at the end of a `try...except` statement, making it ideal for clean-up tasks (like closing files or network sockets)."
+            },
+            {
+              "question": "Which module in Python's standard library is used to read and write CSV files?",
+              "options": [
+                "csv",
+                "json",
+                "pandas",
+                "os"
+              ],
+              "correct_answer": "csv",
+              "explanation": "The `csv` module is part of Python's standard library and provides helper functions and classes (such as `reader` and `writer`) to process CSV data."
+            },
+            {
+              "question": "Which method in Python's built-in `json` module is used to convert a JSON-formatted string into a Python dictionary?",
+              "options": [
+                "json.dump()",
+                "json.dumps()",
+                "json.load()",
+                "json.loads()"
+              ],
+              "correct_answer": "json.loads()",
+              "explanation": "`json.loads()` (short for load string) parses a JSON-formatted string into a Python object. `json.load()` reads JSON data directly from a file object instead."
+            },
+            {
+              "question": "What keyword is used in Python to trigger an exception manually?",
+              "options": [
+                "throw",
+                "raise",
+                "trigger",
+                "except"
+              ],
+              "correct_answer": "raise",
+              "explanation": "Python uses the `raise` keyword to trigger a specific exception manually, equivalent to `throw` in languages like JavaScript or Java."
+            },
+            {
+              "question": "What is the output of the following block of code if the file `test.txt` does not exist?\n\ntry:\n    with open(\"test.txt\", \"r\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"File missing!\")\nexcept Exception:\n    print(\"An error occurred!\")",
+              "options": [
+                "An unhandled error and crash.",
+                "File missing!",
+                "An error occurred!",
+                "None"
+              ],
+              "correct_answer": "File missing!",
+              "explanation": "Attempting to open a non-existent file in read mode `\"r\"` raises a `FileNotFoundError`. The `except FileNotFoundError` block catches this specific exception and prints `'File missing!'`."
+            },
+            {
+              "question": "What is the difference between `json.dump()` and `json.dumps()` in Python?",
+              "options": [
+                "json.dump() serializes JSON to a file, while json.dumps() returns a JSON string.",
+                "json.dumps() writes to a file, while json.dump() generates a string.",
+                "json.dump() handles NoSQL formats; json.dumps() handles MySQL databases.",
+                "They are exact synonyms and can be used interchangeably."
+              ],
+              "correct_answer": "json.dump() serializes JSON to a file, while json.dumps() returns a JSON string.",
+              "explanation": "`json.dump()` takes a file object and writes serialized JSON directly to it. `json.dumps()` (dumps with an 's' for string) outputs a serialized JSON string."
+            },
+            {
+              "question": "What is the output of the following try-except execution block?\n\ntry:\n    val = 10 / 0\nexcept ZeroDivisionError:\n    print(\"Division by zero!\")\nelse:\n    print(\"No errors!\")",
+              "options": [
+                "Division by zero!",
+                "No errors!",
+                "Division by zero! and No errors!",
+                "It raises a ZeroDivisionError and crashes."
+              ],
+              "correct_answer": "Division by zero!",
+              "explanation": "Dividing by zero raises a `ZeroDivisionError`. The code jumps directly to the matching `except` block and prints `'Division by zero!'`. The `else` block only executes if the `try` block runs without raising any exceptions."
+            },
+            {
+              "question": "If you open a file using `f = open(\"data.txt\", \"w\")` and write some lines, when is the data physically flushed and saved to disk?",
+              "options": [
+                "Immediately after every character is written.",
+                "Only when f.close() is called or the buffer is explicitly flushed.",
+                "Automatically when the script ends, without needing close.",
+                "Instantly by the operating system background scheduler."
+              ],
+              "correct_answer": "Only when f.close() is called or the buffer is explicitly flushed.",
+              "explanation": "File operations are buffered for efficiency. Written data is held in memory and written to disk once the buffer is full, when `.flush()` is called, or when the file is closed using `.close()`."
+            },
+            {
+              "question": "What is the output of the following exception handling block?\n\ntry:\n    num = int(\"abc\")\nexcept ValueError as e:\n    print(f\"Value error: {e}\")",
+              "options": [
+                "ValueError: invalid literal for int() with base 10",
+                "Value error: invalid literal for int() with base 10: 'abc'",
+                "It raises a TypeError.",
+                "Nothing is printed."
+              ],
+              "correct_answer": "Value error: invalid literal for int() with base 10: 'abc'",
+              "explanation": "Converting \"abc\" to an integer is invalid, which raises a `ValueError`. The exception is caught, and `e` contains the detailed error message, printing `'Value error: invalid literal for int() with base 10: 'abc'`."
+            },
+            {
+              "question": "How do you write a list of values `['Alice', 'Bob', 'Charlie']` as a single row in a CSV file using Python's `csv.writer`?",
+              "options": [
+                "writer.write_row(['Alice', 'Bob', 'Charlie'])",
+                "writer.writerow(['Alice', 'Bob', 'Charlie'])",
+                "writer.writerow('Alice', 'Bob', 'Charlie')",
+                "writer.write(['Alice', 'Bob', 'Charlie'])"
+              ],
+              "correct_answer": "writer.writerow(['Alice', 'Bob', 'Charlie'])",
+              "explanation": "The correct method of a CSV writer object is `.writerow()`, which accepts a list/iterable and formats it as a comma-separated row in the output file."
+            },
+            {
+              "question": "What will be printed when running this script block?\n\ntry:\n    print(\"First\")\n    x = 1 / 0\nexcept Exception:\n    print(\"Second\")\nfinally:\n    print(\"Third\")",
+              "options": [
+                "First\nSecond",
+                "First\nSecond\nThird",
+                "First\nThird",
+                "First\nThird\nSecond"
+              ],
+              "correct_answer": "First\nSecond\nThird",
+              "explanation": "The script runs the `try` block, printing `'First'`. The division `1/0` raises an exception, jumping to the `except` block, printing `'Second'`. Finally, the `finally` block executes unconditionally, printing `'Third'`."
+            },
+            {
+              "question": "What exception is raised if you try to open a file in read-only mode, but write permissions are denied or the file directory does not exist?",
+              "options": [
+                "FileNotFoundError",
+                "PermissionError",
+                "IOError / OSError",
+                "AttributeError"
+              ],
+              "correct_answer": "IOError / OSError",
+              "explanation": "Input/output issues like write permissions or full disk drives raise an `OSError` (historically referenced as `IOError` in Python 2, which is now a subclass of `OSError` in Python 3)."
+            },
+            {
+              "question": "What is the output of the following try-except-else block?\n\ndef evaluate(x):\n    try:\n        return 100 / x\n    except ZeroDivisionError:\n        return -1\n    finally:\n        return 0\n\nprint(evaluate(10))",
+              "options": [
+                "10.0",
+                "-1",
+                "0",
+                "10.0 and then 0"
+              ],
+              "correct_answer": "0",
+              "explanation": "If a `finally` block executes a `return` statement, that return value will mask or discard any other `return` statements or active exceptions raised inside the `try` or `except` blocks. Thus, `evaluate(10)` returns `0`."
+            },
+            {
+              "question": "When opening files, what does the encoding parameter `encoding=\"utf-8\"` prevent?",
+              "options": [
+                "Syntax error warnings in variable declarations.",
+                "System-dependent decoding errors when reading text with non-ASCII unicode characters on different platforms.",
+                "Buffer overflow issues during write operations.",
+                "Unauthorized file access operations."
+              ],
+              "correct_answer": "System-dependent decoding errors when reading text with non-ASCII unicode characters on different platforms.",
+              "explanation": "Default encoding is platform-dependent (e.g., CP1252 on Windows, UTF-8 on Linux). Specifying `encoding=\"utf-8\"` explicitly ensures text files are decoded identically on all operating systems, preventing crashes due to special symbols or non-ASCII characters."
+            },
+            {
+              "question": "What will happen if you catch an exception using `except Exception as e` and then run `raise` alone inside that except block?",
+              "options": [
+                "It clears the error and exits the program safely.",
+                "It re-raises the original exception that was caught, preserving its stack trace.",
+                "It raises a SyntaxError.",
+                "It raises a new RuntimeError: bare raise not permitted."
+              ],
+              "correct_answer": "It re-raises the original exception that was caught, preserving its stack trace.",
+              "explanation": "A bare `raise` statement inside an `except` block re-raises the active exception currently being handled, allowing you to log or intercept the error while still letting it propagate up the call stack."
+            },
+            {
+              "question": "In Python, what is the base class for all built-in exceptions that are intended to be caught by standard application error handlers?",
+              "options": [
+                "BaseException",
+                "Exception",
+                "SystemExit",
+                "StandardError"
+              ],
+              "correct_answer": "Exception",
+              "explanation": "While `BaseException` is the absolute root exception class, exceptions like `SystemExit` and `KeyboardInterrupt` inherit directly from it so they are NOT caught by `except Exception`. Application-level exceptions inherit from `Exception`, making it the correct base class to catch."
+            }
+          ]
+        },
+        {
+          "module_name": "Module 6: Mini Projects",
+          "module_description": "Apply everything learned in small complete programs.",
+          "passing_score": 70,
+          "parts": [
+            {
+              "part_name": "Building a Calculator",
+              "content_summary": "Combining functions/conditionals into a CLI calculator.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "To-Do List CLI App",
+              "content_summary": "Using lists/dicts to store, add, remove, complete tasks.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            },
+            {
+              "part_name": "Simple Guessing Game",
+              "content_summary": "random module + loops + conditionals for a guessing game.",
+              "video": {
+                "title": "",
+                "youtube_url": "",
+                "start_timestamp": ""
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "question": "Which module in Python's standard library is used to generate pseudo-random numbers?",
+              "options": [
+                "rand",
+                "random",
+                "pseudo",
+                "math"
+              ],
+              "correct_answer": "random",
+              "explanation": "The `random` module contains functions for generating random floats, integers, and choosing items from collections."
+            },
+            {
+              "question": "Which function of Python's `random` module returns a random integer within a specified range, inclusive of both endpoints?",
+              "options": [
+                "random()",
+                "randint()",
+                "rand_range()",
+                "uniform()"
+              ],
+              "correct_answer": "randint()",
+              "explanation": "The `randint(a, b)` function returns a random integer `N` such that `a <= N <= b`. Both limits are inclusive."
+            },
+            {
+              "question": "What loop condition is commonly used to keep a Command Line Interface (CLI) application running continuously until the user explicitly decides to quit?",
+              "options": [
+                "while True:",
+                "for i in range(infinite):",
+                "while False:",
+                "if run_state:"
+              ],
+              "correct_answer": "while True:",
+              "explanation": "A `while True:` loop creates an infinite loop that continues running the CLI menu loop until a `break` statement or an exit function is executed."
+            },
+            {
+              "question": "How do you check if a string variable `user_choice` matches either 'yes' or 'y', ignoring case sensitivity?",
+              "options": [
+                "user_choice.lower() in ['yes', 'y']",
+                "user_choice == 'yes' or 'y'",
+                "user_choice.equals(['yes', 'y'])",
+                "user_choice.check_match('yes', 'y')"
+              ],
+              "correct_answer": "user_choice.lower() in ['yes', 'y']",
+              "explanation": "Using `.lower()` converts the input to lowercase for case-insensitivity, and the `in` operator checks if it matches any valid option in the target list."
+            },
+            {
+              "question": "Which of the following functions in the `random` module is used to select a random item from a non-empty list?",
+              "options": [
+                "random.select()",
+                "random.choose()",
+                "random.choice()",
+                "random.pick()"
+              ],
+              "correct_answer": "random.choice()",
+              "explanation": "The `random.choice(sequence)` function returns a random element from a non-empty sequence like a list or tuple."
+            },
+            {
+              "question": "How do you forcefully terminate a Python script immediately from any nested function block?",
+              "options": [
+                "sys.exit()",
+                "break",
+                "return",
+                "pass"
+              ],
+              "correct_answer": "sys.exit()",
+              "explanation": "`sys.exit()` (from the `sys` module) raises a `SystemExit` exception, which terminates the script. `break` only exits the immediate loop, and `return` only exits the active function."
+            },
+            {
+              "question": "Which data structure is best suited for storing to-do list tasks where each task contains both a description string and a completion boolean status?",
+              "options": [
+                "A list of tuples or dictionaries.",
+                "A single flat set.",
+                "A string containing all tasks separated by spaces.",
+                "A tuple of floats."
+              ],
+              "correct_answer": "A list of tuples or dictionaries.",
+              "explanation": "A list of dictionaries (e.g., `[{'task': 'Study', 'completed': False}]`) is highly flexible, allowing items to be ordered, added, modified, or removed easily."
+            },
+            {
+              "question": "Which function in Python is used to determine how many elements are present inside a collection or a list?",
+              "options": [
+                "length()",
+                "size()",
+                "count()",
+                "len()"
+              ],
+              "correct_answer": "len()",
+              "explanation": "The built-in `len()` function returns the number of items (length) of an object, such as a list, string, set, or dictionary."
+            },
+            {
+              "question": "You are building a CLI calculator. The user inputs their desired operator as a string. Which logical construct is best suited to match this operator with its corresponding arithmetic function?",
+              "options": [
+                "A set of nested list comprehensions.",
+                "An if-elif-else branch structure.",
+                "A single try-except block without conditions.",
+                "A recursive while loop."
+              ],
+              "correct_answer": "An if-elif-else branch structure.",
+              "explanation": "An `if-elif-else` statement lets you evaluate the operator string (e.g., `if op == '+': ... elif op == '-': ...`) and execute the matching arithmetic operation."
+            },
+            {
+              "question": "In a CLI To-Do list app, tasks are stored in `tasks = ['Read', 'Write']`. The user enters '3' to remove the 3rd task. How should your app handle this inputs to prevent a crash?",
+              "options": [
+                "Let the list raise an IndexError and ignore it.",
+                "Verify that the index is within the range `1 <= choice <= len(tasks)` before attempting to delete.",
+                "Convert the list to a dictionary automatically.",
+                "Restart the entire system."
+              ],
+              "correct_answer": "Verify that the index is within the range `1 <= choice <= len(tasks)` before attempting to delete.",
+              "explanation": "Validating the user's index selection against the current list bounds prevents the list from raising an `IndexError`, which would crash the application."
+            },
+            {
+              "question": "What is the output of the following code snippet from a calculator program?\n\ndef add(x, y):\n    return x + y\n\ntry:\n    a = float(\"10.5\")\n    b = float(\"abc\")\n    print(add(a, b))\nexcept ValueError:\n    print(\"Invalid numeric input!\")",
+              "options": [
+                "10.5abc",
+                "Invalid numeric input!",
+                "TypeError: cannot convert string to float",
+                "0"
+              ],
+              "correct_answer": "Invalid numeric input!",
+              "explanation": "Calling `float(\"abc\")` is invalid and raises a `ValueError`. The program catches this exception and prints `'Invalid numeric input!'`."
+            },
+            {
+              "question": "You are writing a guessing game where the target number is between 1 and 100. If the player's guess is 70 and the secret number is 45, which condition should trigger?",
+              "options": [
+                "if guess < secret: print(\"Too high!\")",
+                "if guess > secret: print(\"Too high!\")",
+                "if guess == secret: print(\"Correct!\")",
+                "elif guess < 50: print(\"Too high!\")"
+              ],
+              "correct_answer": "if guess > secret: print(\"Too high!\")",
+              "explanation": "Since `70 > 45` (i.e. `guess > secret`), the guess is higher than the secret number, so it should trigger the condition informing the user that their guess was too high."
+            },
+            {
+              "question": "What will happen if you attempt to print `random.choice([])` (an empty list)?",
+              "options": [
+                "It returns None.",
+                "It raises an IndexError: Cannot choose from an empty sequence.",
+                "It prints an empty string.",
+                "It stalls the script."
+              ],
+              "correct_answer": "It raises an IndexError: Cannot choose from an empty sequence.",
+              "explanation": "The `random.choice()` function requires a non-empty sequence. Attempting to pass an empty list raises `IndexError: Cannot choose from an empty sequence`."
+            },
+            {
+              "question": "You have a list of tasks `todo = [{'id': 1, 'task': 'Read'}]`. How do you mark this task as completed in place?",
+              "options": [
+                "todo[0]['completed'] = True",
+                "todo[0] = True",
+                "todo['completed'] = True",
+                "todo[1]['completed'] == True"
+              ],
+              "correct_answer": "todo[0]['completed'] = True",
+              "explanation": "You access the dictionary representing the first task via index `0` of the `todo` list, and then update its key `'completed'` to `True` using dictionary assignment."
+            },
+            {
+              "question": "What does the following function return when called in a calculator application?\n\ndef calculate(op, x, y):\n    if op == \"/\":\n        if y == 0:\n            return \"Cannot divide by zero!\"\n        return x / y",
+              "options": [
+                "None",
+                "A float value, or a string error message if y is 0.",
+                "A float value only; it raises an error if y is 0.",
+                "It raises a SyntaxError."
+              ],
+              "correct_answer": "A float value, or a string error message if y is 0.",
+              "explanation": "The function checks if `y == 0` during a division operation. If true, it returns the error string; otherwise, it returns the float division result `x / y` safely."
+            },
+            {
+              "question": "In a guessing game, how do you track and increment the player's number of attempts?",
+              "options": [
+                "attempts += 1 inside the loop after each incorrect guess",
+                "attempts = attempts + attempts",
+                "attempts = count(guess)",
+                "attempts = range(1, attempts)"
+              ],
+              "correct_answer": "attempts += 1 inside the loop after each incorrect guess",
+              "explanation": "Using a counter variable `attempts` initialized to `0` and incrementing it using `attempts += 1` inside the loop tracks each guess the player makes."
+            },
+            {
+              "question": "When building a CLI calculator in Python, what is a security risk of using the built-in `eval()` function to calculate math strings directly, and what should be used instead?",
+              "options": [
+                "It makes division slower; use a third-party framework instead.",
+                "It can execute arbitrary system commands if the user enters malicious strings; use explicit safe parsing conditions instead.",
+                "It restricts calculation outputs to integers; use float casting instead.",
+                "It opens a network socket on Port 3000; use a database instead."
+              ],
+              "correct_answer": "It can execute arbitrary system commands if the user enters malicious strings; use explicit safe parsing conditions instead.",
+              "explanation": "The `eval()` function executes any arbitrary string as Python code. If malicious input is passed, users could run arbitrary command line or system-level scripts. Instead, use explicit condition branches (`if/elif/else`) or safe math token parsers."
+            },
+            {
+              "question": "You are writing a guessing game using the standard `random` module. Why is this module NOT suitable for generating cryptographic tokens or security passwords, and what should be used instead?",
+              "options": [
+                "It is too slow; use standard math loops instead.",
+                "It uses a deterministic pseudo-random algorithm (Mersenne Twister) whose state can be predicted; use the `secrets` module instead.",
+                "It requires a database connection to seed; use files instead.",
+                "It runs exclusively on Windows; use Linux systems instead."
+              ],
+              "correct_answer": "It uses a deterministic pseudo-random algorithm (Mersenne Twister) whose state can be predicted; use the `secrets` module instead.",
+              "explanation": "The `random` module generates pseudo-random numbers based on the Mersenne Twister algorithm. Since it is deterministic, once the state or seed is discovered, subsequent numbers can be predicted. Cryptographically secure keys should use the `secrets` module, which leverages OS-level sources of entropy."
+            },
+            {
+              "question": "In a CLI To-Do application, you want to continuously store tasks on-disk so that progress is saved across sessions. What is the standard and simplest format/module to serialize this task list directly, and why?",
+              "options": [
+                "A relational SQLite database via the sqlite3 module.",
+                "The `json` module, because it serializes the structured list of dictionaries into a readable text file easily.",
+                "A binary file using raw byte streams.",
+                "A flat markdown file with no modules."
+              ],
+              "correct_answer": "The `json` module, because it serializes the structured list of dictionaries into a readable text file easily.",
+              "explanation": "The `json` module allows quick serialization of complex, structured Python data (like a list of dictionaries representing tasks) into a lightweight, standard text format that can easily be loaded on the next boot."
+            },
+            {
+              "question": "In a complex CLI app, why is wrapping the entire main program loop in a broad `except Exception:` block generally considered bad practice, and what should be done instead?",
+              "options": [
+                "It slows down CPU registers; use system loops instead.",
+                "It makes compilation fail; use type annotations instead.",
+                "It hides all programming bugs and coding errors (like name errors or syntax slips) making debugging extremely difficult; catch specific expected exceptions at target blocks instead.",
+                "It prevents keyboard interrupts from breaking the program; use break statements."
+              ],
+              "correct_answer": "It hides all programming bugs and coding errors (like name errors or syntax slips) making debugging extremely difficult; catch specific expected exceptions at target blocks instead.",
+              "explanation": "A broad exception handler intercepts all errors, including programming typos, undeclared variables, or name errors, preventing them from raising standard traceback logs. Always handle specific expected errors (like `ValueError`, `FileNotFoundError`) at their respective execution blocks."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

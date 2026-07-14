@@ -1,0 +1,8 @@
+{
+  "name": "Skillforge 2.0",
+  "description": "A feature-rich Learning Management System (LMS) where students can enroll in courses, study materials, complete assessments, and earn certifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
